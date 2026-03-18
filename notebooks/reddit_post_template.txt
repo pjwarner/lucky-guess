@@ -40,17 +40,14 @@ You can find the lineups [here](http://www.fangraphs.com/livescoreboard.aspx?) b
 **Acceptable Team Selections {away_selections}**  
   
 |Starting Pitcher|Throws|W-L|IP|WHIP|BAA|ERA|
-:|:--:|:--:|:--:|:--:|:--:|:--:|
-{away_pitcher}
+|:-|:-|:-|:-|:-|:-|:-|
+|{away_pitcher}
   
 **[{home_team}]({home_subreddit})**  
 **Acceptable Team Selections {home_selections}**  
   
 |Starting Pitcher|Throws|W-L|IP|WHIP|BAA|ERA|
-:|:--:|:--:|:--:|:--:|:--:|:--:|
-{home_pitcher}
+|:-|:-|:-|:-|:-|:-|:-|
+|{home_pitcher}
 
 #Good luck!
-
-
-

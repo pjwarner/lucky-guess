@@ -1,6 +1,7 @@
 import statsapi
 from datetime import date, timedelta
 import praw
+import re
 
 import config # this is where I store the PRAW credentials
 
@@ -62,3 +63,57 @@ def get_latest_reddit_links(num_days):
 
     return lucky_guess_links
 
+def extract_reddit_game_info(item):
+    pattern = r'(\d{1,2}/\d{1,2}) :: .+? - ([a-zA-Z0-9]{7})'
+    match = re.search(pattern, item)
+
+    if match:
+        date = match.group(1)
+        code = match.group(2)
+        return {"date": date, "code": code}
+    else:
+        return None
+
+
+def extract_mlb_game_info(target_date, games_list):
+    # Convert "MM/DD" to "-MM-DD" to cleanly match the "YYYY-MM-DD" format in your strings
+    date_pattern = "-" + target_date.replace("/", "-")
+
+    for game in games_list:
+        # Find the game that matches the requested date
+        if date_pattern in game:
+            # Split the string by the '::' delimiter
+            parts = game.split("::")
+
+            teams = []
+            # We only need to evaluate the first two segments which contain team info
+            for part in parts[:2]:
+                # Regex looks for characters (team name) followed by digits inside parentheses (score)
+                match = re.search(r"(.*?)\s*\((\d+)\)", part.strip())
+                if match:
+                    team_name = match.group(1).strip()
+                    # If this is the first segment, strip out the 'Date: YYYY-MM-DD ' prefix
+                    team_name = re.sub(r"^Date:\s*\d{4}-\d{2}-\d{2}\s*", "",
+                                       team_name)
+                    score = int(match.group(2))
+
+                    teams.append({'name': team_name, 'score': score})
+
+            # Ensure we successfully parsed both teams before calculating the winner
+            if len(teams) == 2:
+                # Sort the teams by score in descending order
+                teams.sort(key=lambda x: x['score'], reverse=True)
+
+                winner = teams[0]
+                loser = teams[1]
+
+                # Split the winning team's name by spaces and grab the last item
+                winner_last_word = winner['name'].split()[-1]
+
+                return {
+                    'score': [winner['score'], loser['score']],
+                    'winner': winner_last_word
+                }
+
+    # Return None if the date isn't found in the list
+    return None
