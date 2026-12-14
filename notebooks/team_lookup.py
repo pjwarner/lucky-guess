@@ -32,8 +32,8 @@ team_subs = {
 }
 
 team_selection = {
-       'Orioles': ['BAL', 'Os', "O's", 'Orioles'],
-        'Yankees':['NYY', 'Yanks', 'yankees'],
+       'Orioles': ['BAL', 'Bal', 'bal', 'Os', "O's", 'Orioles'],
+        'Yankees':['NYY', 'Yanks', 'yankees', 'nyy'],
         'Red Sox':['BOS', 'bosox', 'red socks', 'red sox'],
         'Blue Jays':['TOR', 'jays', 'Blue Jays'],
         'Rays':['TBR', 'rays', 'TB'],
@@ -47,7 +47,7 @@ team_selection = {
         'Athletics':['OAK', 'athletics'],
         'Astros':['HOU', 'astros', 'stros'],
         'Angels':['LAA', 'angels'],
-        'D-backs':['ARI', 'AZ', 'dbacks', 'diamondbacks'],
+        'D-backs':['ARI', 'AZ', 'dbacks', 'diamondbacks', 'Diamondbacks'],
         'Cubs':['CHC', 'CUBS', 'chicago'],
         'Braves':['ATL', 'braves'],
         'Rockies':['COL', 'CO', 'rockies'],

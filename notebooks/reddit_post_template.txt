@@ -11,6 +11,7 @@
 * Final Score (winner must be specified)
 * Tiebreaker question
 * Format: [Score] [Winner] [Tiebreaker]
+*   Example: 9-3 O's 14
 
 **All guesses must be submitted by the posted start time to qualify.** 
 
@@ -49,5 +50,3 @@ You can find the lineups [here](http://www.fangraphs.com/livescoreboard.aspx?) b
 |Starting Pitcher|Throws|W-L|IP|WHIP|BAA|ERA|
 |:-|:-|:-|:-|:-|:-|:-|
 |{home_pitcher}
-
-#Good luck!
